@@ -16,12 +16,17 @@ def parse_track(tracks_jsonl_line):
 
 
 def tracks_batch(n, tracks):
-    idx = (n-1) * 5
-    return tracks[idx: idx+5]
+    batch_size = 5
+    idx = (n-1) * batch_size
+    if n > 499:
+        batch_size = 4
+        idx = 499 * 5 + (n-1-499) * batch_size
+    return tracks[idx: idx+batch_size]
 
 
 def batch_results(batch, result):
-    ids = {x: track for x, track in zip('abcde', batch)}
+    keys = 'abcde'[:len(batch)]
+    ids = {x: track for x, track in zip(keys, batch)}
     ordered = [ids[x] for x in result]
     return ordered
 
