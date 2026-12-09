@@ -382,3 +382,131 @@ abcd
 bacd
 acdb
 abcd
+acdb
+abdc
+bcad
+dacb
+abcd
+abdc
+acbd # genesis
+abdc
+abdc
+badc
+bacd
+abcd # was missing haha fun
+acbd
+badc
+bdac
+abcd
+acdb
+abdc
+abcd
+abcd
+abcd # zephyr
+bcad
+acbd
+abcd
+bacd
+acbd
+adbc
+abcd
+abcd
+abdc
+abcd
+abcd
+badc
+abcd
+acbd # saving light
+cbad
+acbd
+bcad
+abcd
+bacd
+adbc
+abdc
+bacd
+abcd
+acbd # galactic
+cabd
+abcd
+abcd
+acbd
+abdc # lessons in love
+abcd
+bacd
+acbd
+abdc
+abcd
+bacd
+badc
+acbd
+abcd
+abcd # technologic
+abcd
+abcd
+abcd
+abdc # jah no partial
+badc
+abdc
+abdc # sundown
+acbd
+abdc
+bacd
+abcd
+abdc
+abdc
+abcd # really love
+abdc
+adcb
+abcd
+bacd
+acbd
+abcd
+badc
+adcb
+bacd
+bcad
+acbd # lost
+abdc
+cabd
+cdab
+abdc
+bacd # sleepless
+abdc
+bacd
+adbc
+bacd
+abcd
+bcad # trees
+bacd
+abcd
+bacd
+bdac
+cbad
+adbc
+abdc
+abcd
+abcd
+abcd
+bacd
+abdc
+abcd # together
+bacd
+abcd
+acbd
+bacd
+adcb
+badc
+abcd
+badc
+acbd
+cbad
+acbd
+bacd
+abcd
+abcd # nightcrawler
+abcd
+abdc
+bcda
+abcd
+badc # round of 2048 done
