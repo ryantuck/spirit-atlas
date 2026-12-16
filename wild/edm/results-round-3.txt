@@ -190,3 +190,67 @@ dbca
 dbac
 dcba
 dcba
+acbd # in for the kill
+cabd
+cdab
+cdab
+cbda # diamonds
+bcda
+bdca
+bdac
+cabd
+cabd # gone
+bcad
+cadb
+bdac # reflections
+cdab # koi koi
+bcda # whippin
+bdac
+bcad
+cadb
+acbd
+cabd
+dcba
+abcd # bulletproof
+dbac
+bcda
+acdb
+acdb
+cdab
+acdb
+dcab
+bdac # solar
+dcab
+adbc
+cabd
+acdb # overdrive
+cbad
+acdb
+bcad
+bacd
+cbad
+bdac # goh
+acbd
+adbc
+acdb
+cbad
+dacb
+bdca
+adcb
+cdba
+abcd
+cabd
+abcd
+bdca # joypunks
+dcab
+bdac
+bcda
+dabc
+bcad
+cabd
+acbd # hideaway
+abdc
+dbac
+bdac
+badc
+badc # round of 1024 done
