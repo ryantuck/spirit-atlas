@@ -106,8 +106,8 @@ dcab
 dbca
 dbac
 dcba
+dcba
 adbc
-dbca
 dbac
 badc # blue
 cbda
