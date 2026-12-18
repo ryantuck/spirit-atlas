@@ -94,3 +94,35 @@ dabc
 dbac
 dcba
 dbac
+cdba
+cbad
+cabd
+cadb
+dcba
+acdb
+abdc # genesis
+adcb
+dcab
+dbca
+dbac
+dcba
+adbc
+dbca
+dbac
+badc # blue
+cbda
+cadb
+adbc
+adcb
+cbad
+acdb
+acbd
+acbd # never sleep
+bdac
+cdba
+bdca
+adbc
+bdac
+cabd
+bdca
+badc # round of 512 done
