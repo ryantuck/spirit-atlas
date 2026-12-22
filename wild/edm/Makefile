@@ -4,6 +4,16 @@
 # Round of 1024 https://open.spotify.com/playlist/6iUIgndhVGCNA9Pm7wtVbc
 # Round of 512 	https://open.spotify.com/playlist/79J8kvEVnrT8ylyCL7GAaA
 # Round of 256  https://open.spotify.com/playlist/6Q1EVf2ZJIEQSwO1bkYCoL
+# Round of 128  https://open.spotify.com/playlist/0GqIYI2WhNdaU4V8MzW7Ze
+
+tracks-round-6-bracket-128.jsonl : tracks-round-6-bracket-128-seeds.jsonl
+	cat $< | jq -c '.[]' > $@
+
+tracks-round-6-bracket-128-seeds.jsonl : rankings-round-5.jsonl
+	cat $< | python seed_round_6_bracket.py | jq -c > $@
+
+rankings-round-5.jsonl : results-round-5.txt tracks-round-5-256.jsonl
+	python parse_round_5.py results-round-5.txt tracks-round-5-256.jsonl | jq -c > $@
 
 tracks-round-5-256.jsonl : tracks-round-5-256-seeds.jsonl
 	cat $< | jq -c '.[]' > $@
