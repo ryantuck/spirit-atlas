@@ -6,6 +6,17 @@
 # Round of 256  https://open.spotify.com/playlist/6Q1EVf2ZJIEQSwO1bkYCoL
 # Round of 128  https://open.spotify.com/playlist/0GqIYI2WhNdaU4V8MzW7Ze
 
+html/index.html : html/title.html html/round-1.html html/round-2.html html/round-3.html html/round-4.html html/round-5.html
+	cat html/title.html > $@
+	cat html/round-5.html >> $@
+	cat html/round-4.html >> $@
+	cat html/round-3.html >> $@
+	cat html/round-2.html >> $@
+	cat html/round-1.html >> $@
+
+html/round-%.html : rankings-round-%.jsonl build_html.py
+	cat $< | python build_html.py $* > $@
+
 tracks-round-6-bracket-128.jsonl : tracks-round-6-bracket-128-seeds.jsonl
 	cat $< | jq -c '.[]' > $@
 
