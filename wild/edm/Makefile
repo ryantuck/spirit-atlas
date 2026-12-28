@@ -6,16 +6,58 @@
 # Round of 256  https://open.spotify.com/playlist/6Q1EVf2ZJIEQSwO1bkYCoL
 # Round of 128  https://open.spotify.com/playlist/0GqIYI2WhNdaU4V8MzW7Ze
 
-html/index.html : html/title.html html/round-1.html html/round-2.html html/round-3.html html/round-4.html html/round-5.html
+html/index.html : html/title.html html/round-1.html html/round-2.html html/round-3.html html/round-4.html html/round-5.html html/bracket.html
 	cat html/title.html > $@
+	cat html/bracket.html >> $@
 	cat html/round-5.html >> $@
 	cat html/round-4.html >> $@
 	cat html/round-3.html >> $@
 	cat html/round-2.html >> $@
 	cat html/round-1.html >> $@
 
+html/bracket.html : tracks-round-6-bracket-128.jsonl \
+	 				tracks-round-7-bracket-64.jsonl \
+					tracks-round-8-bracket-32.jsonl \
+					tracks-round-9-bracket-16.jsonl \
+					tracks-round-10-bracket-8.jsonl \
+					tracks-round-11-bracket-4.jsonl \
+					tracks-round-12-bracket-2.jsonl \
+					tracks-round-13-bracket-1.jsonl \
+					html_bracket_round.py
+	echo '<div class="bracket">' > $@
+	cat tracks-round-6-bracket-128.jsonl | python html_bracket_round.py >> $@
+	cat tracks-round-7-bracket-64.jsonl | python html_bracket_round.py >> $@
+	cat tracks-round-8-bracket-32.jsonl | python html_bracket_round.py >> $@
+	cat tracks-round-9-bracket-16.jsonl | python html_bracket_round.py >> $@
+	cat tracks-round-10-bracket-8.jsonl | python html_bracket_round.py >> $@
+	cat tracks-round-11-bracket-4.jsonl | python html_bracket_round.py >> $@
+	cat tracks-round-12-bracket-2.jsonl | python html_bracket_round.py >> $@
+	cat tracks-round-13-bracket-1.jsonl | python html_bracket_round.py >> $@
+	echo '</div>' >> $@
+
 html/round-%.html : rankings-round-%.jsonl build_html.py
 	cat $< | python build_html.py $* > $@
+
+tracks-round-13-bracket-1.jsonl : results-round-12-bracket-2.txt tracks-round-12-bracket-2.jsonl
+	python parse_bracket_round.py $^ | jq -c > $@
+
+tracks-round-12-bracket-2.jsonl : results-round-11-bracket-4.txt tracks-round-11-bracket-4.jsonl
+	python parse_bracket_round.py $^ | jq -c > $@
+
+tracks-round-11-bracket-4.jsonl : results-round-10-bracket-8.txt tracks-round-10-bracket-8.jsonl
+	python parse_bracket_round.py $^ | jq -c > $@
+
+tracks-round-10-bracket-8.jsonl : results-round-9-bracket-16.txt tracks-round-9-bracket-16.jsonl
+	python parse_bracket_round.py $^ | jq -c > $@
+
+tracks-round-9-bracket-16.jsonl : results-round-8-bracket-32.txt tracks-round-8-bracket-32.jsonl
+	python parse_bracket_round.py $^ | jq -c > $@
+
+tracks-round-8-bracket-32.jsonl : results-round-7-bracket-64.txt tracks-round-7-bracket-64.jsonl
+	python parse_bracket_round.py $^ | jq -c > $@
+
+tracks-round-7-bracket-64.jsonl : results-round-6-bracket-128.txt tracks-round-6-bracket-128.jsonl
+	python parse_bracket_round.py results-round-6-bracket-128.txt tracks-round-6-bracket-128.jsonl | jq -c > $@
 
 tracks-round-6-bracket-128.jsonl : tracks-round-6-bracket-128-seeds.jsonl
 	cat $< | jq -c '.[]' > $@

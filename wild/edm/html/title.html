@@ -6,7 +6,8 @@
     <span><a href="#div-round-2" style="color:#f00">2048</a></span> |
     <span><a href="#div-round-3" style="color:#ff0">1024</a></span> |
     <span><a href="#div-round-4" style="color:#0f0">512</a></span> |
-    <span><a href="#div-round-5" style="color:#0ff">256</a></span>
+    <span><a href="#div-round-5" style="color:#0ff">256</a></span> |
+    <span><a href="#div-round-bracket" style="color:#fff">128 (Bracket)</a></span>
 </p>
 <meta charset="UTF-8">
 <style>
@@ -89,5 +90,87 @@
     #edm-2026x span:nth-child(5) { color: #fff }
     #edm-2026x span:nth-child(2) { color: #0ff }
     #edm-2026x span:nth-child(1) { color: #00f }
+
+    .bracket {
+        display: flex;
+        width: 100vw;
+        padding-left: 10px;
+    }
+
+    .bracket .bracket-round {
+        display:flex;
+        flex-direction:column;
+        flex: 1;
+        min-width: 130px;
+        justify-content: flex-start;
+    }
+
+    .bracket .bracket-round .entry {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        align-items: flex-end;
+
+        border-bottom: 1px solid white;
+        padding: 2px 5px;
+        line-height: 1;
+    }
+
+    .entry .title {
+        flex: 4;
+        padding-left: 5px;
+    }
+
+    .entry .artists {
+        flex: 2;
+        padding-right: 5px;
+    }
+
+    /* height doubles each round */
+    .bracket .bracket-round:nth-child(1) .entry      {   height: 4vh; font-size: 0.5rem;             }
+    .bracket .bracket-round:nth-child(2) .entry      {   height: 8vh; font-size: 0.6rem;               }
+    .bracket .bracket-round:nth-child(3) .entry      {   height: 16vh; font-size: 1.0rem;               }
+    .bracket .bracket-round:nth-child(4) .entry      {   height: 32vh; font-size: 1.1rem;              }
+    .bracket .bracket-round:nth-child(5) .entry      {   height: 64vh; font-size: 1.2rem;             }
+    .bracket .bracket-round:nth-child(6) .entry      {   height: 128vh; font-size: 1.3rem;              }
+    .bracket .bracket-round:nth-child(7) .entry      {   height: 256vh; font-size: 1.5rem;             }
+    .bracket .bracket-round:nth-child(8) .entry      {   height: 512vh; font-size: 1.6rem;             }
+
+    /* adjust to center stuff */
+    .bracket .bracket-round:nth-child(1) .entry:nth-child(1)    {   height:4vh;                }
+    .bracket .bracket-round:nth-child(2) .entry:nth-child(1)    {   height:6vh;                }
+    .bracket .bracket-round:nth-child(3) .entry:nth-child(1)    {   height:10vh;                }
+    .bracket .bracket-round:nth-child(4) .entry:nth-child(1)    {   height:18vh;                }
+    .bracket .bracket-round:nth-child(5) .entry:nth-child(1)    {   height:34vh;               }
+    .bracket .bracket-round:nth-child(6) .entry:nth-child(1)    {   height:66vh;               }
+    .bracket .bracket-round:nth-child(7) .entry:nth-child(1)    {   height:130vh;               }
+    .bracket .bracket-round:nth-child(8) .entry:nth-child(1)    {   height:258vh;               }
+
+    .bracket .bracket-round:nth-child(1) .entry .title { color: #f0f }
+    .bracket .bracket-round:nth-child(2) .entry .title { color: #f00 }
+    .bracket .bracket-round:nth-child(3) .entry .title { color: #ff0 }
+    .bracket .bracket-round:nth-child(4) .entry .title { color: #0f0 }
+    .bracket .bracket-round:nth-child(5) .entry .title { color: #0ff }
+    .bracket .bracket-round:nth-child(6) .entry .title { color: #00f }
+
+    /* bracket lines styling */
+    .bracket .bracket-round .entry:nth-child(even) {
+        border-right: 1px solid white;
+    }
+
+    @media screen and (max-width: 767px) {
+        .bracket {
+            overflow-x: scroll;
+        width: 100%;
+        }
+        .bracket .bracket-round {
+            flex-basis: 0;
+            flex-grow: 0;
+            flex-shrink: 1;
+        }
+
+    }
+
+    .artists { color: #999; text-align: right}
 
 </style>
