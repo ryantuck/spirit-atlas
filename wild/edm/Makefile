@@ -57,7 +57,7 @@ tracks-round-8-bracket-32.jsonl : results-round-7-bracket-64.txt tracks-round-7-
 	python parse_bracket_round.py $^ | jq -c > $@
 
 tracks-round-7-bracket-64.jsonl : results-round-6-bracket-128.txt tracks-round-6-bracket-128.jsonl
-	python parse_bracket_round.py results-round-6-bracket-128.txt tracks-round-6-bracket-128.jsonl | jq -c > $@
+	python parse_bracket_round.py $^ | jq -c > $@
 
 tracks-round-6-bracket-128.jsonl : tracks-round-6-bracket-128-seeds.jsonl
 	cat $< | jq -c '.[]' > $@

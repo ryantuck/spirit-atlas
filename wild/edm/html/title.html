@@ -107,9 +107,9 @@
 
     .bracket .bracket-round .entry {
         display: flex;
-        flex-direction: row;
-        justify-content: flex-start;
-        align-items: flex-end;
+        flex-direction: column;
+        justify-content: flex-end;
+        align-items: flex-left;
 
         border-bottom: 1px solid white;
         padding: 2px 5px;
@@ -117,18 +117,18 @@
     }
 
     .entry .title {
-        flex: 4;
-        padding-left: 5px;
+        /* flex: 4; */
+        /* padding-left: 5px; */
     }
 
     .entry .artists {
-        flex: 2;
-        padding-right: 5px;
+        /* flex: 2; */
+        /* padding-left: 5px; */
     }
 
     /* height doubles each round */
-    .bracket .bracket-round:nth-child(1) .entry      {   height: 4vh; font-size: 0.5rem;             }
-    .bracket .bracket-round:nth-child(2) .entry      {   height: 8vh; font-size: 0.6rem;               }
+    .bracket .bracket-round:nth-child(1) .entry      {   height: 4vh; font-size: 0.6rem;             }
+    .bracket .bracket-round:nth-child(2) .entry      {   height: 8vh; font-size: 0.8rem;               }
     .bracket .bracket-round:nth-child(3) .entry      {   height: 16vh; font-size: 1.0rem;               }
     .bracket .bracket-round:nth-child(4) .entry      {   height: 32vh; font-size: 1.1rem;              }
     .bracket .bracket-round:nth-child(5) .entry      {   height: 64vh; font-size: 1.2rem;             }
@@ -152,6 +152,7 @@
     .bracket .bracket-round:nth-child(4) .entry .title { color: #0f0 }
     .bracket .bracket-round:nth-child(5) .entry .title { color: #0ff }
     .bracket .bracket-round:nth-child(6) .entry .title { color: #00f }
+    .bracket .bracket-round:nth-child(7) .entry .title { color: #f0f }
 
     /* bracket lines styling */
     .bracket .bracket-round .entry:nth-child(even) {
@@ -171,6 +172,6 @@
 
     }
 
-    .artists { color: #999; text-align: right}
+    .artists { color: #999 }
 
 </style>
