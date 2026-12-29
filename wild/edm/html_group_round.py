@@ -1,11 +1,19 @@
-def _artists_str(artists):
-    artists = [a.title() for a in artists]
-    return ', '.join(artists)
+def _tidy_artists(track_artists):
+    track_artists = [a.title() for a in track_artists]
+    return ', '.join(track_artists)
+
+def _tidy_title(track_title):
+    just_track = track_title.split(' - ')[0]
+    just_track = just_track.split('feat')[0]
+    just_track = just_track.split('(')[0]
+    just_track = just_track.split('(feat')[0]
+    just_track = just_track.split('[')[0]
+    return just_track
 
 def _track_str(track):
-    title = track['title']
-    artists = _artists_str(track['artists'])
-    return f'{title} - {artists}'
+    title = _tidy_title(track['title'])
+    artists = _tidy_artists(track['artists'])
+    return f'<span class="title">{title}</span> - <span class="artists">{artists}</span>'
 
 
 def _h(num, text):
