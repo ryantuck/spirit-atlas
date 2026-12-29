@@ -35,8 +35,8 @@ html/bracket.html : tracks-round-6-bracket-128.jsonl \
 	cat tracks-round-13-bracket-1.jsonl | python html_bracket_round.py >> $@
 	echo '</div>' >> $@
 
-html/round-%.html : rankings-round-%.jsonl build_html.py
-	cat $< | python build_html.py $* > $@
+html/round-%.html : rankings-round-%.jsonl html_group_round.py
+	cat $< | python html_group_round.py $* > $@
 
 tracks-round-13-bracket-1.jsonl : results-round-12-bracket-2.txt tracks-round-12-bracket-2.jsonl
 	python parse_bracket_round.py $^ | jq -c > $@
@@ -108,7 +108,7 @@ tracks-round-1-2547.jsonl : tracks-all.jsonl
 	cp $< $@
 
 tracks-all.jsonl : playlist-shuffled.jsonl
-	cat $< | jq -c '{id: .track.id, title: .track.name, artist: .track.artists[0].name, album: .track.album.name}' > $@
+	cat $< | jq -c '{id: .track.id, title: .track.name, artists: [.track.artists[].name], album: .track.album.name}' > $@
 
 # ONE-TIME SHUFFLE
 # playlist-shuffled.jsonl : playlist.jsonl

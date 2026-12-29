@@ -1,7 +1,11 @@
+def _artists_str(artists):
+    artists = [a.title() for a in artists]
+    return ', '.join(artists)
+
 def _track_str(track):
     title = track['title']
-    artist = track['artist']
-    return f'{title} - {artist}'
+    artists = _artists_str(track['artists'])
+    return f'{title} - {artists}'
 
 
 def _h(num, text):
