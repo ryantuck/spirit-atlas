@@ -13,7 +13,8 @@ def _tidy_title(track_title):
 def _track_str(track):
     title = _tidy_title(track['title'])
     artists = _tidy_artists(track['artists'])
-    return f'<span class="title">{title}</span> - <span class="artists">{artists}</span>'
+    track_id = track['id']
+    return f'<div class="group-entry" data-track-id="{track_id}"><span class="title">{title}</span> - <span class="artists">{artists}</span></div>'
 
 
 def _h(num, text):
